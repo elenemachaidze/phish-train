@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security Awareness Training</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --fg: #e8edf2;
+      --muted: #9aa7b4;
+      --accent: #2f89ff;
+      --border: #2a2f36;
+    }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      background: #141a21;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .meta {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #1c2530;
+      color: var(--fg);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Security Awareness Training</h1>
+      <p>This was a training simulation. No credentials were collected.</p>
+      <p>If this had been a real phishing attempt, the safest action is to report it and avoid clicking.</p>
+      <div class="meta">
+        <div>Participant: {{ label }}</div>
+        <div>Click recorded (UTC): {{ clicked_at }}</div>
+        <div class="pill">Opt-in training</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

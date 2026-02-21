@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Training Admin</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --fg: #e8edf2;
+      --muted: #9aa7b4;
+      --border: #2a2f36;
+      --accent: #2f89ff;
+    }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px; }
+    h1 { margin: 0 0 14px; font-size: 26px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    tr:hover td { background: #141a21; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: 11px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Training Admin</h1>
+    <div class="muted">Total clicks: {{ total }}</div>
+    <div style="margin-top: 18px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Clicked (UTC)</th>
+            <th>IP</th>
+            <th>User Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.label }}</td>
+            <td>{{ row.clicked_at }}</td>
+            <td>{{ row.ip or "" }}</td>
+            <td>{{ row.user_agent or "" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="muted" style="margin-top: 12px;">
+      Admin access requires a token via query param: <span class="pill">?token=YOUR_ADMIN_TOKEN</span>
+    </div>
+  </div>
+</body>
+</html>
